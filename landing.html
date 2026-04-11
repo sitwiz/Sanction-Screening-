@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftCheck — Sanctions Screening</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; background: #fff; color: #111; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; border-bottom: 1px solid #eee; }
+  .logo { font-size: 18px; font-weight: 500; }
+  .logo span { color: #1D9E75; }
+  .nav-cta { font-size: 14px; background: #111; color: #fff; padding: 8px 18px; border-radius: 6px; font-weight: 500; }
+  .hero { max-width: 720px; margin: 0 auto; padding: 5rem 2rem 3rem; text-align: center; }
+  .badge { display: inline-block; font-size: 12px; background: #E1F5EE; color: #0F6E56; padding: 4px 12px; border-radius: 20px; margin-bottom: 1.5rem; font-weight: 500; }
+  .hero h1 { font-size: 48px; font-weight: 500; line-height: 1.15; letter-spacing: -1px; margin-bottom: 1.25rem; }
+  .hero h1 em { font-style: normal; color: #1D9E75; }
+  .hero p { font-size: 18px; color: #555; max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #111; color: #fff; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; border: none; }
+  .btn-secondary { background: transparent; color: #111; padding: 12px 28px; border-radius: 8px; font-size: 15px; border: 1px solid #ddd; cursor: pointer; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #eee; border: 1px solid #eee; border-radius: 12px; margin: 3rem auto; overflow: hidden; max-width: 860px; }
+  .metric { background: #fff; padding: 2rem; text-align: center; }
+  .metric-value { font-size: 36px; font-weight: 500; color: #1D9E75; letter-spacing: -1px; }
+  .metric-label { font-size: 13px; color: #888; margin-top: 4px; }
+  .lists { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 0 2rem 3rem; }
+  .list-badge { font-size: 12px; padding: 4px 12px; border-radius: 20px; border: 1px solid #eee; color: #888; background: #f9f9f9; }
+  .section { max-width: 860px; margin: 0 auto; padding: 3rem 2rem; }
+  .section-label { font-size: 12px; font-weight: 500; color: #1D9E75; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 0.75rem; }
+  .section h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.5px; margin-bottom: 0.75rem; }
+  .section p { color: #555; font-size: 16px; max-width: 560px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 2rem; }
+  .feature { background: #f9f9f9; border-radius: 12px; padding: 1.25rem; }
+  .feature h3 { font-size: 14px; font-weight: 500; margin-bottom: 0.4rem; }
+  .feature p { font-size: 13px; color: #666; line-height: 1.5; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 2rem; }
+  .tier { border-radius: 10px; padding: 1.25rem; }
+  .tier h3 { font-size: 14px; font-weight: 500; margin-bottom: 0.25rem; }
+  .tier p { font-size: 13px; }
+  .tier-block { background: #FCEBEB; } .tier-block h3 { color: #A32D2D; } .tier-block p { color: #c44; }
+  .tier-review { background: #FAEEDA; } .tier-review h3 { color: #854F0B; } .tier-review p { color: #a66; }
+  .tier-pass { background: #EAF3DE; } .tier-pass h3 { color: #3B6D11; } .tier-pass p { color: #5a8; }
+  .code-block { background: #f5f5f5; border-radius: 10px; border: 1px solid #eee; padding: 1.25rem 1.5rem; margin-top: 2rem; font-family: monospace; font-size: 13px; line-height: 1.8; color: #555; overflow-x: auto; }
+  .code-block .k { color: #1D9E75; }
+  .code-block .s { color: #185FA5; }
+  .cta-section { text-align: center; padding: 4rem 2rem; border-top: 1px solid #eee; margin-top: 2rem; }
+  .cta-section h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.5px; margin-bottom: 1rem; }
+  .cta-section p { color: #555; margin-bottom: 2rem; font-size: 16px; }
+  .contact-link { color: #1D9E75; font-weight: 500; font-size: 16px; }
+  footer { padding: 1.5rem 2rem; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 13px; color: #888; }
+  @media (max-width: 600px) { .hero h1 { font-size: 32px; } .metrics { grid-template-columns: 1fr; } .tiers { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Swift<span>Check</span></div>
+  <a href="mailto:roosog@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+<div class="hero">
+  <div class="badge">Real-time sanctions screening</div>
+  <h1>Screen names in <em>under 10ms</em> against global sanctions lists</h1>
+  <p>SwiftCheck screens 31,610 entries across OFAC, UN, EU, and UK sanctions lists in real time — fast enough to be inline, not batched.</p>
+  <div class="hero-cta">
+    <a href="mailto:roosog@gmail.com"><button class="btn-primary">Get in touch</button></a>
+    <a href="https://github.com/sitwiz/Sanction-Screening-" target="_blank"><button class="btn-secondary">View source</button></a>
+  </div>
+</div>
+<div class="metrics">
+  <div class="metric"><div class="metric-value">&lt;10ms</div><div class="metric-label">per query</div></div>
+  <div class="metric"><div class="metric-value">31,610</div><div class="metric-label">entries screened</div></div>
+  <div class="metric"><div class="metric-value">1,000</div><div class="metric-label">names per batch</div></div>
+</div>
+<div class="lists">
+  <div class="list-badge">OFAC SDN</div>
+  <div class="list-badge">UN Consolidated</div>
+  <div class="list-badge">EU Financial Sanctions</div>
+  <div class="list-badge">UK Sanctions List</div>
+  <div class="list-badge">Updated nightly</div>
+</div>
+<div class="section">
+  <div class="section-label">How it works</div>
+  <h2>Built for the names that break other tools</h2>
+  <p>Sanctions lists are full of transliteration variants. OSAMA vs USAMA, BIN LADEN vs BIN LADIN, MUHAMMAD vs MOHAMMED. Exact matching misses most of them.</p>
+  <div class="features">
+    <div class="feature"><h3>Fragment indexing</h3><p>Catches partial matches even when the first name shares no characters with the SDN entry.</p></div>
+    <div class="feature"><h3>Transliteration variants</h3><p>200+ Arabic, Cyrillic, and Korean name variants expanded at query time without bloating the index.</p></div>
+    <div class="feature"><h3>Explainable scores</h3><p>Every match returns a full breakdown — Jaro-Winkler, token overlap, phonetic — not just a number.</p></div>
+    <div class="feature"><h3>Full audit trail</h3><p>Every query logged with score breakdowns for regulatory replay and compliance reporting.</p></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Output</div>
+  <h2>Three tiers, not two</h2>
+  <p>Binary match/no-match is wrong for compliance. SwiftCheck separates results so compliance officers see exactly what needs a decision.</p>
+  <div class="tiers">
+    <div class="tier tier-block"><h3>Auto-block</h3><p>Score above threshold — block immediately, log, alert.</p></div>
+    <div class="tier tier-review"><h3>Human review</h3><p>Score in review band — hold for compliance officer decision.</p></div>
+    <div class="tier tier-pass"><h3>Clean pass</h3><p>Score below band — proceed, audit logged.</p></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">API</div>
+  <h2>Simple to integrate</h2>
+  <p>A single POST request. Results in milliseconds. Self-hosted on your infrastructure — data never leaves your environment.</p>
+  <div class="code-block">
+    <span class="k">curl</span> -X POST https://your-instance/screen \<br>
+    &nbsp;&nbsp;-H <span class="s">'Content-Type: application/json'</span> \<br>
+    &nbsp;&nbsp;-d <span class="s">'{"name": "Osama Bin Laden", "profile": "eu"}'</span><br><br>
+    <span style="color:#999">// 200 OK in 8ms</span><br>
+    <span style="color:#999">// matches: [...], requires_review: false, source_list: "OFAC"</span>
+  </div>
+</div>
+<div class="cta-section">
+  <h2>Ready to replace your screening SLA?</h2>
+  <p>Built for payment providers, crypto exchanges, and fintechs that need compliance without the 30-second wait.</p>
+  <a href="mailto:roosog@gmail.com" class="contact-link">roosog@gmail.com →</a>
+</div>
+<footer>
+  <p>SwiftCheck — sanctions screening infrastructure</p>
+  <a href="https://github.com/sitwiz/Sanction-Screening-" style="font-size:13px;color:#888;">GitHub</a>
+</footer>
+</body>
+</html>
